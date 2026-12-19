@@ -33,7 +33,7 @@ python scripts/prepare_data.py \
 python -m nexus_ru.train --config configs/gpu_16gb.json --device cuda
 ```
 
-Выбирай `configs/gpu_16gb.json` только когда объём VRAM действительно позволяет. Для GPU 24 GB можно испытать `configs/gpu_24gb.json`; при нехватке памяти уменьши `batch_size` или `block_size`, а затем заново подготовь dataset SFT с тем же `block_size`.
+Для бесплатной GPU-сессии используй только небольшой профиль `configs/gpu_16gb.json` (около 23.6 млн параметров) и сначала проверь, что GPU доступна. В конфигурации заданы 3 эпохо-эквивалента; это расчёт бюджета шагов, а не точный проход без повторов. **Не запускай `configs/target_1b_architecture.json` на бесплатном Colab**: это только описание целевой архитектуры примерно 1.026 млрд параметров, текущий тренер не поддерживает шардирование и такой запуск не поместится в типичную бесплатную GPU-сессию. Для GPU 24 GB можно испытать `configs/gpu_24gb.json`; при нехватке памяти уменьши `batch_size` или `block_size`, а затем заново подготовь dataset SFT с тем же `block_size`.
 
 ## Второй запуск: instruction tuning
 
