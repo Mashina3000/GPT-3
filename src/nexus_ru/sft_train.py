@@ -134,6 +134,8 @@ def main() -> None:
     model.gradient_checkpointing = bool(training.get("gradient_checkpointing", False))
     batch_size = int(training.get("batch_size", 2))
     accumulation = int(training.get("gradient_accumulation_steps", 8))
+    if batch_size < 1 or accumulation < 1:
+        raise ValueError("batch_size and gradient_accumulation_steps must be positive")
     configured_epochs = training.get("epochs")
     if configured_epochs is not None:
         epochs = int(configured_epochs)
@@ -149,8 +151,8 @@ def main() -> None:
         max_steps = int(training.get("max_steps", 2000))
     eval_interval = int(training.get("eval_interval", 100))
     eval_iters = int(training.get("eval_iters", 10))
-    if min(batch_size, accumulation, max_steps, eval_interval, eval_iters) < 1:
-        raise ValueError("Training batch sizes, steps and evaluation intervals must be positive")
+    if min(max_steps, eval_interval, eval_iters) < 1:
+        raise ValueError("Training steps and evaluation intervals must be positive")
 
     optimizer = torch.optim.AdamW(
         model.parameters(),
