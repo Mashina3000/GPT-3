@@ -1,7 +1,7 @@
 {
   "name": "NEXUS-RU 1B architecture target",
   "status": "architecture_target_only_not_free_gpu_trainable_with_current_trainer",
-  "estimated_parameters": 1025511424,
+  "estimated_parameters": 1026043904,
   "model": {
     "vocab_size": 8192,
     "block_size": 1024,
