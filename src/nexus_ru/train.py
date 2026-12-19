@@ -150,6 +150,8 @@ def main() -> None:
 
     batch_size = int(training["batch_size"])
     accumulation = int(training.get("gradient_accumulation_steps", 1))
+    if batch_size < 1 or accumulation < 1:
+        raise ValueError("batch_size and gradient_accumulation_steps must be positive")
     configured_epochs = training.get("epochs")
     if configured_epochs is not None:
         epochs = int(configured_epochs)
@@ -164,8 +166,8 @@ def main() -> None:
         )
     else:
         max_steps = int(training["max_steps"])
-    if batch_size < 1 or accumulation < 1 or max_steps < 1:
-        raise ValueError("batch_size, gradient_accumulation_steps and max_steps must be positive")
+    if max_steps < 1:
+        raise ValueError("max_steps must be positive")
 
     model = GPTLanguageModel(model_config).to(device)
     model.gradient_checkpointing = bool(training.get("gradient_checkpointing", False))
