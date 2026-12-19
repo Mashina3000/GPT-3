@@ -150,7 +150,20 @@ def main() -> None:
 
     batch_size = int(training["batch_size"])
     accumulation = int(training.get("gradient_accumulation_steps", 1))
-    max_steps = int(training["max_steps"])
+    configured_epochs = training.get("epochs")
+    if configured_epochs is not None:
+        epochs = int(configured_epochs)
+        if epochs < 1:
+            raise ValueError("epochs must be positive")
+        tokens_per_step = block_size * batch_size * accumulation
+        steps_per_epoch = max(1, math.ceil(train_tokens.numel() / tokens_per_step))
+        max_steps = steps_per_epoch * epochs
+        print(
+            f"Epoch-equivalent budget: {epochs} x {steps_per_epoch:,} steps "
+            f"(random windows sampled with replacement)"
+        )
+    else:
+        max_steps = int(training["max_steps"])
     if batch_size < 1 or accumulation < 1 or max_steps < 1:
         raise ValueError("batch_size, gradient_accumulation_steps and max_steps must be positive")
 
