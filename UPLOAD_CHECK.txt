@@ -1,0 +1,1 @@
+GitHub write access check for NEXUS-RU. This file will be replaced by project files if upload succeeds.
