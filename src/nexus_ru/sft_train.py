@@ -134,7 +134,19 @@ def main() -> None:
     model.gradient_checkpointing = bool(training.get("gradient_checkpointing", False))
     batch_size = int(training.get("batch_size", 2))
     accumulation = int(training.get("gradient_accumulation_steps", 8))
-    max_steps = int(training.get("max_steps", 2000))
+    configured_epochs = training.get("epochs")
+    if configured_epochs is not None:
+        epochs = int(configured_epochs)
+        if epochs < 1:
+            raise ValueError("epochs must be positive")
+        steps_per_epoch = max(1, math.ceil(train_ids.size(0) / (batch_size * accumulation)))
+        max_steps = steps_per_epoch * epochs
+        print(
+            f"Epoch-equivalent SFT budget: {epochs} x {steps_per_epoch:,} steps "
+            f"(dialogue windows sampled with replacement)"
+        )
+    else:
+        max_steps = int(training.get("max_steps", 2000))
     eval_interval = int(training.get("eval_interval", 100))
     eval_iters = int(training.get("eval_iters", 10))
     if min(batch_size, accumulation, max_steps, eval_interval, eval_iters) < 1:
