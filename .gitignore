@@ -26,6 +26,7 @@ data/dialogue/raw/*
 data/dialogue/clean/*
 data/dialogue/processed/*
 !data/dialogue/raw/.gitkeep
+!data/dialogue/raw/nexus_starter_ru.jsonl
 !data/dialogue/clean/.gitkeep
 !data/dialogue/processed/.gitkeep
 
