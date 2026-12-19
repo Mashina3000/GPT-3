@@ -1,0 +1,39 @@
+name: Import NEXUS-RU project archive
+
+on:
+  push:
+    paths:
+      - "NEXUS-RU-UPLOAD_READY"
+
+permissions:
+  contents: write
+
+jobs:
+  unpack-and-commit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Unpack project files
+        shell: bash
+        run: |
+          cat .upload-payload/part-*.txt > /tmp/nexus-ru.zip.b64
+          base64 --decode /tmp/nexus-ru.zip.b64 > /tmp/nexus-ru.zip
+          mkdir -p /tmp/nexus-ru
+          unzip -q /tmp/nexus-ru.zip -d /tmp/nexus-ru
+          rsync -a /tmp/nexus-ru/NEXUS-RU-v0.3.1/ ./
+          rm -rf .upload-payload NEXUS-RU-UPLOAD_READY UPLOAD_CHECK.txt
+
+      - name: Commit extracted project
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No project changes to commit."
+            exit 0
+          fi
+          git commit -m "Add NEXUS-RU conversational training project"
+          git push origin HEAD:main
