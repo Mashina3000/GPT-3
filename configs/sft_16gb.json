@@ -17,9 +17,10 @@
     "eval_interval": 100,
     "eval_iters": 20,
     "weight_decay": 0.05,
-    "grad_clip": 1.0,
+    "grad_clip": 1,
     "gradient_checkpointing": true,
     "output_dir": "checkpoints-sft-16gb",
-    "seed": 1337
+    "seed": 1337,
+    "epochs": 3
   }
 }
