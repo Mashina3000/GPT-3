@@ -1,0 +1,35 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Private or large training material and generated artifacts
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/raw/README.md
+!data/processed/.gitkeep
+checkpoints/
+*.pt
+*.pth
+*.bin
+*.safetensors
+.DS_Store
+Thumbs.db
+
+# Large dialogue corpora and generated SFT windows
+data/dialogue/raw/*
+data/dialogue/clean/*
+data/dialogue/processed/*
+!data/dialogue/raw/.gitkeep
+!data/dialogue/clean/.gitkeep
+!data/dialogue/processed/.gitkeep
+
+# Training output, logs and local audit reports
+checkpoints*/
+*.log
+data/corpus_audit.json

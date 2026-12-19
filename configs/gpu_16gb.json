@@ -1,0 +1,25 @@
+{
+  "model": {
+    "vocab_size": 8192,
+    "block_size": 1024,
+    "n_layer": 6,
+    "n_head": 8,
+    "n_embd": 512,
+    "dropout": 0.05
+  },
+  "training": {
+    "batch_size": 2,
+    "gradient_accumulation_steps": 16,
+    "learning_rate": 0.0002,
+    "min_learning_rate": 0.00002,
+    "warmup_steps": 500,
+    "max_steps": 100000,
+    "eval_interval": 500,
+    "eval_iters": 20,
+    "weight_decay": 0.1,
+    "grad_clip": 1.0,
+    "gradient_checkpointing": true,
+    "output_dir": "checkpoints-pretrain-16gb",
+    "seed": 1337
+  }
+}

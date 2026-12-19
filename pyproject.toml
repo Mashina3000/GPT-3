@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nexus-ru"
+version = "0.3.1"
+description = "A Russian decoder-only Transformer language model trained from scratch"
+requires-python = ">=3.10"
+dependencies = ["torch>=2.2", "numpy>=1.26", "tokenizers>=0.20"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = [".", "src"]
+testpaths = ["tests"]

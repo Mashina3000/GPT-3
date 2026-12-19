@@ -1,0 +1,18 @@
+[
+  {
+    "id": "ruwiki-atbuba",
+    "name": "Russian Wikipedia Dataset",
+    "url": "https://huggingface.co/datasets/atBuba/ruwiki-dataset",
+    "license": "CC-BY-SA-4.0",
+    "purpose": "pretraining",
+    "notes": "Third-party cleaned text derived from official Wikimedia dumps. Review attribution and share-alike obligations."
+  },
+  {
+    "id": "oasst1",
+    "name": "OpenAssistant Conversations Dataset 1",
+    "url": "https://huggingface.co/datasets/OpenAssistant/oasst1",
+    "license": "Apache-2.0",
+    "purpose": "instruction-tuning",
+    "notes": "Use Russian-only branches; exclude deleted, synthetic, and negatively reviewed assistant messages."
+  }
+]

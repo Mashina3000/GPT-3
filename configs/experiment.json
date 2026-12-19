@@ -1,0 +1,24 @@
+{
+  "model": {
+    "vocab_size": 4096,
+    "block_size": 512,
+    "n_layer": 6,
+    "n_head": 6,
+    "n_embd": 384,
+    "dropout": 0.1
+  },
+  "training": {
+    "batch_size": 4,
+    "gradient_accumulation_steps": 8,
+    "learning_rate": 0.0002,
+    "min_learning_rate": 0.00002,
+    "warmup_steps": 200,
+    "max_steps": 10000,
+    "eval_interval": 250,
+    "eval_iters": 20,
+    "weight_decay": 0.1,
+    "grad_clip": 1.0,
+    "output_dir": "checkpoints-experiment",
+    "seed": 1337
+  }
+}
