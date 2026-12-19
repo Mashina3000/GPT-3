@@ -14,7 +14,6 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
-
       - name: Unpack project files
         shell: bash
         run: |
@@ -23,6 +22,9 @@ jobs:
           mkdir -p /tmp/nexus-ru
           unzip -q /tmp/nexus-ru.zip -d /tmp/nexus-ru
           rsync -a /tmp/nexus-ru/NEXUS-RU-v0.3.1/ ./
+          # This integration cannot push a new workflow file through the runner token.
+          # The import workflow is already installed separately in the repository.
+          rm -f .github/workflows/tests.yml
           rm -rf .upload-payload NEXUS-RU-UPLOAD_READY UPLOAD_CHECK.txt
 
       - name: Commit extracted project
