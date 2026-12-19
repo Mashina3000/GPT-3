@@ -1,0 +1,25 @@
+{
+  "name": "NEXUS-RU 1B architecture target",
+  "status": "architecture_target_only_not_free_gpu_trainable_with_current_trainer",
+  "estimated_parameters": 1025511424,
+  "model": {
+    "vocab_size": 8192,
+    "block_size": 1024,
+    "n_layer": 20,
+    "n_head": 16,
+    "n_embd": 2048,
+    "dropout": 0.05
+  },
+  "training_constraints": {
+    "train_from_scratch": true,
+    "free_colab_training_supported": false,
+    "reason": "The current single-GPU FP32 AdamW trainer has no sharded optimizer, FSDP, ZeRO, CPU offload, or distributed training. A 1B parameter run will exceed typical free Colab GPU memory.",
+    "do_not_start_on_free_colab": true,
+    "recommended_next_engineering_steps": [
+      "Implement FSDP or ZeRO-3 with optimizer and gradient sharding",
+      "Add activation checkpointing and memory-efficient attention validation",
+      "Add checkpoint streaming and resume across preempted sessions",
+      "Benchmark on a GPU with sufficient VRAM before any long run"
+    ]
+  }
+}
